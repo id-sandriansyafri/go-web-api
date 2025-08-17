@@ -43,7 +43,9 @@ func postBookHandler(c *gin.Context) {
 
 func main() {
 	r := gin.Default()
-	r.POST("/books", postBookHandler)
+	v1 := r.Group("/v1")
+
+	v1.POST("/books", postBookHandler)
 
 	r.Run() // listen and serve on 0.0.0.0:8080
 }
